@@ -2,9 +2,8 @@
 
 ECON 5200 final project (consulting report). Lukas Sadil, Northeastern University, Fall 2026.
 
-- **Video (5 min):** [VIDEO_LINK]
-- **Dashboard:** [STREAMLIT_LINK]
-- **Report (PDF):** submitted on Canvas
+- **Video (5 min) & Report (PDF):** https://drive.google.com/drive/folders/1uy4B1u8XZuHVD6dKTvtLrj8CNO7VxObW?usp=sharing
+- **Dashboard:** https://econ-5200-final-dashboard.streamlit.app/
 
 ## Question
 
@@ -21,7 +20,7 @@ grows with time since launch (about +0.40 pp by year 3, 95% CI 0.01 to 0.79), an
 ## Reproduce
 
 ```bash
-git clone [REPO_LINK] && cd econ5200-final-project
+git clone https://github.com/lukys8120/econ5200-final-project && cd econ5200-final-project
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m src.analysis        # rebuilds results.json (about 20 s, 500 bootstrap draws, seed 42)
