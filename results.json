@@ -1,0 +1,257 @@
+{
+ "question": "Does launching legal mobile sports betting raise credit card delinquency?",
+ "client": "Credit card issuer deciding whether to tighten underwriting in launch states",
+ "design": "Staggered DiD (Callaway-Sant'Anna, not-yet-treated and never-treated controls)",
+ "estimand": "ATT: average effect in states that launched, 2019-2024 cohorts",
+ "unit": "pp of card balances 90+ days delinquent",
+ "estimate": 0.18973846806289543,
+ "se": 0.13270268352582312,
+ "ci_low": -0.07035879164771788,
+ "ci_high": 0.4498357277735088,
+ "threshold": 0.5,
+ "n_state_years": 700,
+ "n_states": 50,
+ "n_treated": 30,
+ "baseline_pre_mean": 7.364628571428571,
+ "treated_2025_mean": 11.553333333333335,
+ "mean_exposure_years": 2.9923664122137406,
+ "pretrend_slope": -0.010315295260295274,
+ "pretrend_slope_se": 0.027381691928590118,
+ "event_time": [
+  {
+   "e": -6,
+   "att": 0.05291965811965818,
+   "se": 0.13263920300748355,
+   "cohorts": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "e": -5,
+   "att": 0.05097948717948726,
+   "se": 0.11356228212174097,
+   "cohorts": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "e": -4,
+   "att": 0.022812179487179476,
+   "se": 0.1047248306085287,
+   "cohorts": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "e": -3,
+   "att": 0.018217948717948827,
+   "se": 0.0908659765450776,
+   "cohorts": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "e": -2,
+   "att": -0.006047435897435934,
+   "se": 0.06504398310745758,
+   "cohorts": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "e": 0,
+   "att": -0.014081196581196642,
+   "se": 0.05981454785138058,
+   "cohorts": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "e": 1,
+   "att": 0.06031068376068385,
+   "se": 0.10605112305644285,
+   "cohorts": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "e": 2,
+   "att": 0.16528454415954397,
+   "se": 0.1612627277154434,
+   "cohorts": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ]
+  },
+  {
+   "e": 3,
+   "att": 0.40057435897435917,
+   "se": 0.1997137213136286,
+   "cohorts": [
+    2019,
+    2020,
+    2021,
+    2022
+   ]
+  },
+  {
+   "e": 4,
+   "att": 0.3952527472527472,
+   "se": 0.2520499037732208,
+   "cohorts": [
+    2019,
+    2020,
+    2021
+   ]
+  },
+  {
+   "e": 5,
+   "att": 0.4874545454545446,
+   "se": 0.3239415923431908,
+   "cohorts": [
+    2019,
+    2020
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "estimate": 0.1897,
+   "se": 0.1327,
+   "ci_low": -0.0704,
+   "ci_high": 0.4498,
+   "check": "Baseline"
+  },
+  {
+   "estimate": 0.0755,
+   "se": 0.1569,
+   "ci_low": -0.232,
+   "ci_high": 0.3829,
+   "check": "Drop retail-only controls"
+  },
+  {
+   "estimate": 0.1954,
+   "se": 0.1333,
+   "ci_low": -0.0659,
+   "ci_high": 0.4567,
+   "check": "Drop MO"
+  },
+  {
+   "estimate": 0.2727,
+   "se": 0.1812,
+   "ci_low": -0.0825,
+   "ci_high": 0.6279,
+   "check": "Drop 2020-21 years"
+  },
+  {
+   "estimate": 0.0784,
+   "se": 0.1566,
+   "ci_low": -0.2286,
+   "ci_high": 0.3853,
+   "check": "Drop 2020 + 2021 cohorts"
+  },
+  {
+   "estimate": -0.0218,
+   "se": 0.0783,
+   "ci_low": -0.1753,
+   "ci_high": 0.1316,
+   "check": "Placebo: launch 3 yrs early"
+  },
+  {
+   "estimate": 0.2172,
+   "se": 0.1422,
+   "ci_low": -0.0615,
+   "ci_high": 0.4958,
+   "check": "Leave out 2019 cohort"
+  },
+  {
+   "estimate": 0.0856,
+   "se": 0.1367,
+   "ci_low": -0.1824,
+   "ci_high": 0.3535,
+   "check": "Leave out 2020 cohort"
+  },
+  {
+   "estimate": 0.1995,
+   "se": 0.1386,
+   "ci_low": -0.0722,
+   "ci_high": 0.4712,
+   "check": "Leave out 2021 cohort"
+  },
+  {
+   "estimate": 0.1925,
+   "se": 0.1332,
+   "ci_low": -0.0685,
+   "ci_high": 0.4535,
+   "check": "Leave out 2022 cohort"
+  },
+  {
+   "estimate": 0.2032,
+   "se": 0.1445,
+   "ci_low": -0.0801,
+   "ci_high": 0.4865,
+   "check": "Leave out 2023 cohort"
+  },
+  {
+   "estimate": 0.2107,
+   "se": 0.1539,
+   "ci_low": -0.0909,
+   "ci_high": 0.5123,
+   "check": "Leave out 2024 cohort"
+  },
+  {
+   "estimate": 0.1229,
+   "se": 0.1398,
+   "ci_low": -0.1512,
+   "ci_high": 0.3969,
+   "check": "October cutoff for launch year"
+  }
+ ],
+ "balance_check": {
+  "check": "Card balance per capita ($)",
+  "estimate": -1.4107294317218093,
+  "se": 26.992275739519435,
+  "ci_low": -54.3155898811799,
+  "ci_high": 51.49413101773628
+ },
+ "seed": 42,
+ "bootstrap_draws": 500
+}

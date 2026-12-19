@@ -26,3 +26,8 @@ __pycache__/
 
 # Downloads not used in the analysis
 data/unused/
+
+.venv/
+.claude/
+__pycache__/
+.ipynb_checkpoints/
