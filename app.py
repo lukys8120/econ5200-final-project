@@ -51,20 +51,27 @@ if lo >= thr:
 elif hi < thr:
     verdict, note = "Do not tighten", "the whole interval is below the threshold"
 else:
-    verdict, note = "Not decided by the data", "the interval straddles the threshold"
+    verdict, note = "Undecided", "the interval straddles the threshold"
 
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Effect on delinquency", f"{est:+.2f} pp", f"95% CI [{lo:+.2f}, {hi:+.2f}]", delta_color="off")
-c2.metric("Extra balances 90+ days late", f"${est * to_m:+,.2f}M",
-          f"[{lo * to_m:+,.2f}, {hi * to_m:+,.2f}]", delta_color="off")
-c3.metric("Expected extra charge-offs", f"${est * to_m * loss:+,.2f}M",
-          f"[{lo * to_m * loss:+,.2f}, {hi * to_m * loss:+,.2f}]", delta_color="off")
-c4.metric("Based on the decision rule", verdict, note, delta_color="off")
+def money(x):
+    return f"{'+' if x >= 0 else '-'}${abs(x):,.2f}M"
+
+
+cols = st.columns(4)
+for col, label, value, sub in [
+    (cols[0], "Effect on delinquency", f"{est:+.2f} pp", f"95% CI [{lo:+.2f}, {hi:+.2f}]"),
+    (cols[1], "Extra balances 90+ days late", money(est * to_m), f"95% CI [{money(lo * to_m)}, {money(hi * to_m)}]"),
+    (cols[2], "Expected extra charge-offs", money(est * to_m * loss),
+     f"95% CI [{money(lo * to_m * loss)}, {money(hi * to_m * loss)}]"),
+    (cols[3], "Based on the decision rule", verdict, note),
+]:
+    col.metric(label, value)
+    col.caption(sub)
 
 st.markdown(f"**Scenario:** {horizon.lower()}, {spec.lower() if horizon.startswith('Average') else 'baseline'}"
             f" specification, assumed drift {trend:+.3f} pp per year. On ${balances:,.0f}M of balances, launch "
-            f"adds an estimated ${est * to_m:,.2f}M of 90+ day delinquent balances (95% CI "
-            f"${lo * to_m:,.2f}M to ${hi * to_m:,.2f}M).")
+            f"adds an estimated {money(est * to_m)} of 90+ day delinquent balances (95% CI "
+            f"{money(lo * to_m)} to {money(hi * to_m)}).")
 
 # ------------------------------------------------------------ charts
 left, right = st.columns(2)
